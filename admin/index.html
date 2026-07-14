@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shibuya Samurai CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/admin/admin.css">
+</head><body>
+<section id="tokenScreen" class="token-box">
+<h1>Shibuya Samurai CMS</h1><p>Cloudflare Pagesの環境変数に設定した <b>ADMIN_TOKEN</b> を入力してください。</p>
+<div class="field"><label>Admin token</label><input id="tokenInput" type="password" autocomplete="current-password"></div>
+<button class="btn primary" id="loginBtn">Open CMS</button><div id="loginMessage" class="message"></div>
+</section>
+<div id="app" class="shell hidden">
+<aside class="side"><div class="brand">Shibuya <span>Samurai</span><small style="display:block;color:#8893a8;font-size:11px;margin-top:4px">CMS</small></div>
+<nav class="menu"><button data-view="dashboard" class="active">Dashboard</button><button data-view="new">New post</button><button data-view="posts">Posts</button><button id="logout">Log out</button></nav></aside>
+<main class="main">
+<div class="topbar"><h1 id="pageTitle">Dashboard</h1><a class="btn" href="/" target="_blank">View site</a></div>
+<section id="dashboardView"><div class="cards"><div class="metric"><small>Total posts</small><strong id="mTotal">—</strong></div><div class="metric"><small>Published</small><strong id="mPublished">—</strong></div><div class="metric"><small>Drafts</small><strong id="mDrafts">—</strong></div><div class="metric"><small>Tags</small><strong id="mTags">—</strong></div></div><div class="panel"><h2>Quick start</h2><p>「New post」から画像・タイトル・タグを登録すると、公開サイトへ即時反映されます。</p></div></section>
+<section id="newView" class="hidden">
+<div class="panel"><h2 id="formHeading">Add artwork</h2><form id="postForm">
+<input type="hidden" id="editingId">
+<div class="grid2"><div>
+<div class="field"><label>Image</label><div class="drop" id="drop"><input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden><b>Drop an image here</b><p>or click to choose a file</p><img id="preview" class="preview hidden" alt=""></div></div>
+</div><div>
+<div class="field"><label>Title</label><input id="title" maxlength="160" placeholder="Untitled artwork"></div>
+<div class="field"><label>Tags</label><textarea id="tags" placeholder="1girl, blue_eyes, portrait"></textarea></div>
+<div class="field"><label>Status</label><select id="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+<div class="field"><label>Image size</label><div class="grid2"><input id="width" type="number" placeholder="Width"><input id="height" type="number" placeholder="Height"></div></div>
+<div class="actions"><button class="btn primary" id="saveBtn">Save post</button><button type="button" class="btn hidden" id="cancelEdit">Cancel edit</button></div>
+<div id="formMessage" class="message"></div></div></div>
+</form></div></section>
+<section id="postsView" class="hidden"><div class="panel"><h2>Posts</h2><div class="toolbar"><input id="postSearch" placeholder="Search title or tags"><button class="btn" id="refreshPosts">Refresh</button></div><div class="table-wrap"><table><thead><tr><th>Image</th><th>Title</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody id="postRows"></tbody></table></div></div></section>
+</main></div>
+<script src="/assets/site.js"></script><script src="/admin/admin.js"></script>
+</body></html>

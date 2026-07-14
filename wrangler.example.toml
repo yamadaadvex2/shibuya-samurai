@@ -1,0 +1,14 @@
+# Dashboard bindings are easiest for an existing Pages project.
+# Rename this file to wrangler.toml only when you prefer Wrangler-based config.
+name = "shibuya-samurai"
+compatibility_date = "2026-07-14"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shibuya-samurai-db"
+database_id = "PASTE_D1_DATABASE_ID"
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "shibuya-samurai-images"

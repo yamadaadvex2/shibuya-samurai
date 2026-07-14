@@ -1,93 +1,39 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Artwork | Shibuya Samurai</title>
-<meta name="description" content="View AI anime artwork details, image size, posting date, and related tags on Shibuya Samurai." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artwork | Shibuya Samurai</title><meta name="description" content="AI anime artwork details on Shibuya Samurai.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#f5f6fb;--panel:#fff;--text:#1f2430;--muted:#737b8c;--line:#dfe3ec;--blue:#3177ff;--green:#16a36a;--purple:#7b61ff;--orange:#e18426;--red:#d64c63;--shadow:0 8px 24px rgba(26,35,55,.08);
-}
-*{box-sizing:border-box}
-body{margin:0;font-family:Inter,"Noto Sans JP",system-ui,sans-serif;color:var(--text);background:var(--bg)}
-a{color:inherit;text-decoration:none}
-.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.header-inner{max-width:1440px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
-.logo{font-size:24px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}.logo span{color:var(--blue)}
-.nav{display:flex;gap:14px;font-size:13px;color:#596273;font-weight:700}.nav a.active{color:var(--blue)}
-.searchbar{width:380px;max-width:38vw;margin-left:auto;display:flex;align-items:center;gap:8px;background:#eef2f9;border:1px solid #dbe2ee;border-radius:10px;padding:7px 8px}
-.searchbar input{width:100%;border:0;background:transparent;outline:0;font-size:14px;color:var(--text)}
-.searchbar button{border:0;border-radius:8px;font-weight:800;cursor:pointer;background:var(--blue);color:#fff;padding:8px 16px}
-.post-layout{max-width:1440px;margin:0 auto;padding:18px;display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:18px;align-items:start}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.sidebar,.details{padding:14px;position:sticky;top:76px;height:max-content}
-.side-title,.detail-title{font-size:12px;font-weight:800;color:#3d4554;margin:10px 0 8px;text-transform:uppercase;letter-spacing:.06em}
-.tag{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 7px;border-radius:7px;font-size:13px;color:#263044}.tag:hover{background:#f0f4fb}.tag b{font-weight:700}.tag small{color:#8790a3}
-.tag.artist b{color:var(--orange)}.tag.char b{color:var(--green)}.tag.style b{color:var(--purple)}.tag.model b{color:var(--red)}
-.image-area{min-width:0;text-align:center}
-.image-card{padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.main-image{display:block;max-width:100%;max-height:calc(100vh - 130px);margin:0 auto;border-radius:10px;object-fit:contain;background:#eef2f9}
-.action-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 13px;font-weight:800;font-size:13px;color:#4e586b;cursor:pointer}.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
-.info-list{display:grid;gap:9px;margin:0;padding:0;list-style:none;font-size:13px}
-.info-list li{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #edf0f6}.info-list span{color:var(--muted);font-weight:700}.info-list b{text-align:right}
-.prompt-box{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:#f8faff;font-size:13px;line-height:1.7;color:#384153;text-align:left}
-.tag-cloud{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.chip{font-size:12px;font-weight:800;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 9px}.chip.artist{color:var(--orange)}.chip.char{color:var(--green)}.chip.style{color:var(--purple)}.chip.model{color:var(--red)}
-.related{margin-top:16px;text-align:left}.related-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.related-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#eef2f9}
-@media(max-width:1180px){.post-layout{grid-template-columns:220px 1fr}.details{grid-column:1/-1;position:static}}
-@media(max-width:820px){.header-inner{flex-wrap:wrap}.nav{order:3;width:100%;overflow-x:auto}.searchbar{order:2;flex-basis:100%;width:100%;max-width:none}.post-layout{display:block;padding:12px}.sidebar,.details{position:static;margin-bottom:12px}.image-card{padding:10px}.main-image{max-height:none;width:100%}.related-grid{grid-template-columns:repeat(3,1fr)}}
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-<header class="header">
-  <div class="header-inner">
-    <a class="logo" href="ai_illust_art_updated.html">Shibuya <span>Samurai</span></a>
-    <nav class="nav"><a class="active" href="index.html">Posts</a><a href="#">Tags</a><a href="#">Artists</a><a href="#">Models</a><a href="#">Pools</a><a href="#">Help</a></nav>
-    <form class="searchbar"><input value="masterpiece 1girl blue_eyes" aria-label="タグ検索" /><button type="button">Search</button></form>
-  </div>
-</header>
+<header class="header"><div class="header-inner">
+<a class="logo" href="/">Shibuya <span>Samurai</span></a><nav class="nav"><a class="active" href="/">Posts</a><a href="#">Tags</a><a href="#">Artists</a><a href="#">Models</a></nav>
+<form class="searchbar" action="/"><input name="q" placeholder="Search tags, title…"><button>Search</button></form>
+</div></header>
 <div class="post-layout">
-  <aside class="sidebar panel">
-    <div class="side-title">Popular Tags</div>
-    <a class="tag artist" href="#"><b>ai_artist:sample</b><small>12k</small></a>
-    <a class="tag char" href="#"><b>original_character</b><small>9.8k</small></a>
-    <a class="tag style" href="#"><b>watercolor_style</b><small>8.2k</small></a>
-    <a class="tag model" href="#"><b>model:niji</b><small>7.1k</small></a>
-    <a class="tag" href="#"><b>school_uniform</b><small>6.4k</small></a>
-    <a class="tag" href="#"><b>city_pop</b><small>5.9k</small></a>
-    <a class="tag" href="#"><b>portrait</b><small>5.2k</small></a>
-    <a class="tag" href="#"><b>landscape</b><small>4.6k</small></a>
-    <a class="tag" href="#"><b>prompt_available</b><small>4.1k</small></a>
-    <div class="side-title">Tag Types</div>
-    <a class="tag artist" href="#"><b>Artist</b><small>orange</small></a>
-    <a class="tag char" href="#"><b>Character</b><small>green</small></a>
-    <a class="tag style" href="#"><b>Style</b><small>purple</small></a>
-    <a class="tag model" href="#"><b>Model</b><small>red</small></a>
-  </aside>
-  <main class="image-area">
-    <div class="image-card">
-      <img class="main-image" src="https://javloop.com/image/animegenius_1952e0418cfc979128613edb219e5b78.png" alt="AI illustration post" loading="eager">
-      <div class="action-row"><button class="btn primary">Favorite</button><button class="btn">Download</button><button class="btn">Open Image</button></div>
-    </div>
-    <section class="related">
-      <div class="detail-title">Related Images</div>
-      <div class="related-grid">
-        <img src="https://javloop.com/image/animegenius_1952e0418cfc979128613edb219e5b78.png" alt="" loading="lazy"><img src="https://javloop.com/image/animegenius_2bb3a39f78483d478aa9d5d2b4aa026e.png" alt="" loading="lazy"><img src="https://javloop.com/image/animegenius_a62524b65c8d7ebcd2a7eb07cf2bc552.png" alt="" loading="lazy"><img src="https://javloop.com/image/animegenius_1ce15e3450cfc3f255be3796ea423c71.png" alt="" loading="lazy"><img src="https://javloop.com/image/animegenius_b85754a582a4c8f6ac191f52cccd17a1.png" alt="" loading="lazy">
-      </div>
-    </section>
-  </main>
-  <aside class="details panel">
-    <div class="detail-title">Post Details</div>
-    <ul class="info-list">
-      <li><span>ID</span><b>#1952</b></li><li><span>Size</span><b>1024 × 1536</b></li><li><span>Posted</span><b>2026/07/09</b></li>
-    </ul>
-    <div class="detail-title">Tags</div>
-    <div class="tag-cloud"><a class="chip artist">ai_artist:sample</a><a class="chip char">original_character</a><a class="chip style">watercolor_style</a><a class="chip model">model:niji</a><a class="chip">1girl</a><a class="chip">blue_eyes</a><a class="chip">portrait</a><a class="chip">high_res</a></div>
-  </aside>
+<aside class="sidebar panel"><div class="side-title">Tags</div><div id="leftTags"><small>Loading…</small></div></aside>
+<main class="image-card panel" id="imageArea"><div class="loading">Loading artwork…</div></main>
+<aside class="details panel"><div class="detail-title">Post details</div><ul class="info-list" id="details"></ul><div class="detail-title">Tags</div><div class="tag-cloud" id="tagCloud"></div></aside>
 </div>
-</body>
-</html>
+<script src="/assets/site.js"></script>
+<script>
+(async()=>{
+ const id=new URLSearchParams(location.search).get("id");
+ if(!id){document.querySelector("#imageArea").innerHTML='<div class="empty">Post ID is missing.</div>';return}
+ try{
+  const p=await SS.json(`/api/posts/${encodeURIComponent(id)}`), tags=SS.tags(p.tags);
+  document.title=`${p.title||"Artwork"} | Shibuya Samurai`;
+  document.querySelector("#imageArea").innerHTML=`<img class="main-image" src="${SS.escape(SS.imageUrl(p))}" alt="${SS.escape(p.title||"AI artwork")}">`;
+  document.querySelector("#details").innerHTML=`
+    <li><span>ID</span><b>#${p.id}</b></li>
+    <li><span>Title</span><b>${SS.escape(p.title||"Untitled")}</b></li>
+    <li><span>Size</span><b>${p.width||"—"} × ${p.height||"—"}</b></li>
+    <li><span>Posted</span><b>${SS.escape((p.created_at||"").slice(0,10))}</b></li>`;
+  const chips=tags.map(t=>`<a class="chip ${SS.tagClass(t)}" href="/?q=${encodeURIComponent(t)}">${SS.escape(t)}</a>`).join("");
+  document.querySelector("#tagCloud").innerHTML=chips||"<small>No tags</small>";
+  document.querySelector("#leftTags").innerHTML=tags.map(t=>`<a class="tag ${SS.tagClass(t)}" href="/?q=${encodeURIComponent(t)}"><b>${SS.escape(t)}</b></a>`).join("")||"<small>No tags</small>";
+ }catch(e){document.querySelector("#imageArea").innerHTML=`<div class="empty">${SS.escape(e.message)}</div>`}
+})();
+</script></body></html>
