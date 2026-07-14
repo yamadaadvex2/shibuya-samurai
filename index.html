@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Illust Art</title>
+<meta name="description" content="タグ検索でAIイラストを探せるギャラリーサイトのUIデザイン。" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6fb;
+  --panel:#ffffff;
+  --text:#1f2430;
+  --muted:#737b8c;
+  --line:#dfe3ec;
+  --blue:#3177ff;
+  --green:#16a36a;
+  --purple:#7b61ff;
+  --orange:#e18426;
+  --red:#d64c63;
+  --shadow:0 8px 24px rgba(26,35,55,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Noto Sans JP",system-ui,sans-serif;color:var(--text);background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1440px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.logo{font-size:24px;font-weight:800;letter-spacing:-.045em;white-space:nowrap}.logo span{color:var(--blue)}
+.nav{display:flex;gap:14px;font-size:13px;color:#596273;font-weight:700}.nav a.active{color:var(--blue)}
+.searchbar{width:380px;max-width:38vw;margin-left:auto;display:flex;align-items:center;gap:8px;background:#eef2f9;border:1px solid #dbe2ee;border-radius:10px;padding:7px 8px}
+.searchbar input{width:100%;border:0;background:transparent;outline:0;font-size:14px;color:var(--text)}
+.searchbar button{border:0;border-radius:8px;font-weight:800;cursor:pointer;background:var(--blue);color:#fff;padding:8px 16px}
+.layout{max-width:1440px;margin:0 auto;padding:18px;display:grid;grid-template-columns:250px 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.sidebar{padding:14px;height:max-content;position:sticky;top:76px}
+.side-title{font-size:12px;font-weight:800;color:#3d4554;margin:10px 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.tag{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:6px 7px;border-radius:7px;font-size:13px;color:#263044}.tag:hover{background:#f0f4fb}.tag b{font-weight:700}.tag small{color:#8790a3}
+.tag.artist b{color:var(--orange)}.tag.char b{color:var(--green)}.tag.style b{color:var(--purple)}.tag.model b{color:var(--red)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-size:13px;font-weight:800;color:#4e586b}.tab.active{background:#111827;color:#fff;border-color:#111827}.sort{font-size:13px;color:var(--muted);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:auto;gap:10px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(20,30,50,.05);transition:.18s}.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(20,30,50,.12)}
+.thumb{position:relative;aspect-ratio:3/4;background:#eef2f9;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover;display:block}.thumb::before,.thumb::after{display:none}
+
+.pagination{display:flex;gap:7px;justify-content:center;margin:22px 0 8px}.page{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:13px;font-weight:800;color:#535e70}.page.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:1180px){.grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:820px){.header-inner{flex-wrap:wrap}.nav{order:3;width:100%;overflow-x:auto}.searchbar{order:2;width:100%;max-width:none;margin-left:0}.layout{display:block;padding:12px}.sidebar{position:static;margin-bottom:12px}.sidebar .tag:nth-of-type(n+10){display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="#">AI <span>Illust Site</span></a>
+    <nav class="nav">
+      <a class="active" href="#">Posts</a><a href="#">Tags</a><a href="#">Artists</a><a href="#">Models</a><a href="#">Pools</a><a href="#">Help</a>
+    </nav>
+    <form class="searchbar">
+      <input value="masterpiece 1girl blue_eyes rating:safe" aria-label="タグ検索" />
+      <button type="button">Search</button>
+    </form>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar panel">
+    <div class="side-title">Popular Tags</div>
+    <a class="tag artist" href="#"><b>ai_artist:sample</b><small>12k</small></a>
+    <a class="tag char" href="#"><b>original_character</b><small>9.8k</small></a>
+    <a class="tag style" href="#"><b>watercolor_style</b><small>8.2k</small></a>
+    <a class="tag model" href="#"><b>model:niji</b><small>7.1k</small></a>
+    <a class="tag" href="#"><b>school_uniform</b><small>6.4k</small></a>
+    <a class="tag" href="#"><b>city_pop</b><small>5.9k</small></a>
+    <a class="tag" href="#"><b>portrait</b><small>5.2k</small></a>
+    <a class="tag" href="#"><b>landscape</b><small>4.6k</small></a>
+    <a class="tag" href="#"><b>prompt_available</b><small>4.1k</small></a>
+    <div class="side-title">Tag Types</div>
+    <a class="tag artist" href="#"><b>Artist</b><small>orange</small></a>
+    <a class="tag char" href="#"><b>Character</b><small>green</small></a>
+    <a class="tag style" href="#"><b>Style</b><small>purple</small></a>
+    <a class="tag model" href="#"><b>Model</b><small>red</small></a>
+  </aside>
+  <main>
+    <section class="grid">
+      <article class="card"><a href="https://javloop.com/image/animegenius_1952e0418cfc979128613edb219e5b78.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_1952e0418cfc979128613edb219e5b78.png" alt="AI illustration 1" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_2bb3a39f78483d478aa9d5d2b4aa026e.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_2bb3a39f78483d478aa9d5d2b4aa026e.png" alt="AI illustration 2" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_a62524b65c8d7ebcd2a7eb07cf2bc552.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_a62524b65c8d7ebcd2a7eb07cf2bc552.png" alt="AI illustration 3" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_1ce15e3450cfc3f255be3796ea423c71.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_1ce15e3450cfc3f255be3796ea423c71.png" alt="AI illustration 4" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_b85754a582a4c8f6ac191f52cccd17a1.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_b85754a582a4c8f6ac191f52cccd17a1.png" alt="AI illustration 5" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_2de03ba84ebd0acc41c0764adfb59137.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_2de03ba84ebd0acc41c0764adfb59137.png" alt="AI illustration 6" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_ae887d01b39561e0e0a86a2cf6c8f8a4.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_ae887d01b39561e0e0a86a2cf6c8f8a4.png" alt="AI illustration 7" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_c3d785ce2f9403557fcc53ea170a98e5.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_c3d785ce2f9403557fcc53ea170a98e5.png" alt="AI illustration 8" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_b3fa1e5abc594d357cce59e7ffafe2eb.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_b3fa1e5abc594d357cce59e7ffafe2eb.png" alt="AI illustration 9" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_62bd215aeb7dfc04b4bb90bc0dddd721.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_62bd215aeb7dfc04b4bb90bc0dddd721.png" alt="AI illustration 10" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_2cc3787753f1298be0a5241054963929.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_2cc3787753f1298be0a5241054963929.png" alt="AI illustration 11" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_b56ad9678b7e15f79a401b557328c11d.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_b56ad9678b7e15f79a401b557328c11d.png" alt="AI illustration 12" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_a3563668e3c2ee0846ce629703d4d1c1.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_a3563668e3c2ee0846ce629703d4d1c1.png" alt="AI illustration 13" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_2c7295d780f32d72f91e9fafc9f3812b.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_2c7295d780f32d72f91e9fafc9f3812b.png" alt="AI illustration 14" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_b41fc2e0962f6109a69848904c6500a7.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_b41fc2e0962f6109a69848904c6500a7.png" alt="AI illustration 15" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_c1bbffeac2d91b2aa4fefeef227a8c0a.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_c1bbffeac2d91b2aa4fefeef227a8c0a.png" alt="AI illustration 16" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_1d50fdb9fe65d24ac37b16f6199003b7.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_1d50fdb9fe65d24ac37b16f6199003b7.png" alt="AI illustration 17" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_ac9584b53aebf1a0b94bd628132fac23.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_ac9584b53aebf1a0b94bd628132fac23.png" alt="AI illustration 18" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_baa023f1487d638fd0ad56ce69a4c7c1.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_baa023f1487d638fd0ad56ce69a4c7c1.png" alt="AI illustration 19" loading="lazy"></div></a></article>
+      <article class="card"><a href="https://javloop.com/image/animegenius_a20ba2010ca8a42bd50540db9b2182d1.png" target="_blank" rel="noopener"><div class="thumb"><img src="https://javloop.com/image/animegenius_a20ba2010ca8a42bd50540db9b2182d1.png" alt="AI illustration 20" loading="lazy"></div></a></article>
+    </section>
+    <div class="pagination"><a class="page active">1</a><a class="page">2</a><a class="page">3</a><a class="page">4</a><a class="page">Next</a></div>
+  </main>
+</div>
+</body>
+</html>
